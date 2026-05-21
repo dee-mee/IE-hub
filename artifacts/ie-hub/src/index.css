@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* Warm cream background */
+  --background: 40 33% 98%;
+  --foreground: 0 0% 10%;
+
+  --border: 40 20% 90%;
+  --input: 40 20% 90%;
+  --ring: 14 60% 43%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --card-border: 40 20% 90%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --popover-border: 40 20% 90%;
+
+  /* Terracotta */
+  --primary: 14 60% 43%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Deep Navy */
+  --secondary: 215 56% 23%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 40 20% 95%;
+  --muted-foreground: 40 10% 40%;
+
+  /* Golden Accent */
+  --accent: 46 65% 52%;
+  --accent-foreground: 0 0% 10%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --app-font-sans: var(--font-body);
+  --app-font-serif: var(--font-display);
+  --app-font-mono: monospace;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 0 0% 10%;
+  --foreground: 40 33% 98%;
+
+  --border: 0 0% 20%;
+  --input: 0 0% 20%;
+  --ring: 14 60% 43%;
+
+  --card: 0 0% 15%;
+  --card-foreground: 40 33% 98%;
+  --card-border: 0 0% 20%;
+
+  --popover: 0 0% 15%;
+  --popover-foreground: 40 33% 98%;
+  --popover-border: 0 0% 20%;
+
+  --primary: 14 60% 43%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 215 56% 40%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 0 0% 20%;
+  --muted-foreground: 40 10% 70%;
+
+  --accent: 46 65% 52%;
+  --accent-foreground: 0 0% 10%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  
+  /* ─── Contrast modes ─── */
+
+  /* 1. Invert Colors — CSS filter on the page body */
+  .a11y-contrast-invert body {
+    filter: invert(100%) hue-rotate(180deg);
+  }
+  /* Re-invert images so they look natural */
+  .a11y-contrast-invert img,
+  .a11y-contrast-invert video,
+  .a11y-contrast-invert iframe {
+    filter: invert(100%) hue-rotate(180deg);
+  }
+
+  /* 2. Dark Contrast — dark background, bright text, high visibility */
+  .a11y-contrast-dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
+    --card-border: 0 0% 30%;
+    --border: 0 0% 40%;
+    --input: 0 0% 20%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 75%;
+    --primary: 46 100% 55%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 215 60% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 46 100% 55%;
+    --accent-foreground: 0 0% 0%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 100%;
+    --ring: 46 100% 55%;
+  }
+  .a11y-contrast-dark body {
+    background-color: hsl(0 0% 5%);
+    color: hsl(0 0% 100%);
+  }
+
+  /* 3. Light Contrast — bright white background, near-black text */
+  .a11y-contrast-light {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 98%;
+    --card-foreground: 0 0% 0%;
+    --card-border: 0 0% 70%;
+    --border: 0 0% 60%;
+    --input: 0 0% 90%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 20%;
+    --primary: 14 80% 30%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 215 80% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --accent: 46 90% 35%;
+    --accent-foreground: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --ring: 14 80% 30%;
+  }
+  .a11y-contrast-light body {
+    background-color: hsl(0 0% 100%);
+    color: hsl(0 0% 0%);
+  }
+
+  /* Legacy alias kept for any references */
+  .a11y-high-contrast {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 100%;
+    --border: 0 0% 100%;
+    --primary: 60 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 80%;
+  }
+
+  .a11y-dyslexia {
+    --app-font-sans: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+    --app-font-serif: 'OpenDyslexic', 'Comic Sans MS', sans-serif;
+  }
+
+  /* Highlight Links */
+  .a11y-highlight-links a {
+    background-color: hsl(46 65% 52%) !important;
+    color: #000 !important;
+    text-decoration: underline !important;
+    outline: 2px solid #000 !important;
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+
+  /* Text Spacing */
+  .a11y-text-spacing * {
+    letter-spacing: 0.12em !important;
+    word-spacing: 0.16em !important;
+  }
+
+  /* Pause Animations */
+  .a11y-pause-animations *,
+  .a11y-pause-animations *::before,
+  .a11y-pause-animations *::after {
+    animation-play-state: paused !important;
+    transition-duration: 0s !important;
+  }
+
+  /* Hide Images */
+  .a11y-hide-images img,
+  .a11y-hide-images [role="img"],
+  .a11y-hide-images svg[aria-hidden="true"] {
+    visibility: hidden !important;
+  }
+
+  /* Large Cursor */
+  .a11y-large-cursor,
+  .a11y-large-cursor * {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath fill='black' stroke='white' stroke-width='1' d='M4 4l6 18 3-7 7-3L4 4z'/%3E%3C/svg%3E") 4 4, auto !important;
+  }
+
+  /* Tooltips — reveal title attributes as pseudo-elements */
+  .a11y-tooltips [title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    background: #222;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    z-index: 9999;
+    pointer-events: none;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .a11y-tooltips [title] {
+    position: relative;
+  }
+
+  /* Line Height */
+  .a11y-line-height *,
+  .a11y-line-height p,
+  .a11y-line-height li,
+  .a11y-line-height span {
+    line-height: 2 !important;
+  }
+
+  /* Text Align */
+  .a11y-align-left p,
+  .a11y-align-left li,
+  .a11y-align-left span,
+  .a11y-align-left h1,
+  .a11y-align-left h2,
+  .a11y-align-left h3 {
+    text-align: left !important;
+  }
+  .a11y-align-center p,
+  .a11y-align-center li,
+  .a11y-align-center span,
+  .a11y-align-center h1,
+  .a11y-align-center h2,
+  .a11y-align-center h3 {
+    text-align: center !important;
+  }
+  .a11y-align-right p,
+  .a11y-align-right li,
+  .a11y-align-right span,
+  .a11y-align-right h1,
+  .a11y-align-right h2,
+  .a11y-align-right h3 {
+    text-align: right !important;
+  }
+
+  /* Saturation */
+  .a11y-sat-grayscale {
+    filter: grayscale(100%);
+  }
+  .a11y-sat-low {
+    filter: saturate(30%);
+  }
+  .a11y-sat-high {
+    filter: saturate(250%);
+  }
+}
+
+/* Utility helpers used across pages */
+.ie-accent-line {
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--ie-orange);
+  border-radius: 4px;
+  margin-bottom: 14px;
+}
+
+.ie-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(232, 93, 4, 0.2);
+  border: 1px solid rgba(232, 93, 4, 0.4);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f9c68a;
+  letter-spacing: 0.3px;
+  margin-bottom: 20px;
+}

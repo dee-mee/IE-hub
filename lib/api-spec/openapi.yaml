@@ -1,0 +1,719 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: Inclusive Education Hub for Africa API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: resources
+    description: Resource library
+  - name: news
+    description: News and events
+  - name: research
+    description: Research and policy
+  - name: training
+    description: Training programs
+  - name: contact
+    description: Contact
+  - name: stats
+    description: Platform statistics
+  - name: auth
+    description: Authentication
+
+paths:
+  /auth/register:
+    post:
+      operationId: register
+      tags: [auth]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RegisterInput"
+      responses:
+        "201":
+          description: Registered
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Invalid credentials
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout
+      responses:
+        "204":
+          description: Logged out
+
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get current authenticated user
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          description: Not authenticated
+
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /resources:
+    get:
+      operationId: listResources
+      tags: [resources]
+      summary: List resources
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+        - name: language
+          in: query
+          schema:
+            type: string
+        - name: country
+          in: query
+          schema:
+            type: string
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of resources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Resource"
+    post:
+      operationId: createResource
+      tags: [resources]
+      summary: Create resource
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResourceInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resource"
+
+  /resources/{id}:
+    get:
+      operationId: getResource
+      tags: [resources]
+      summary: Get resource
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Resource
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Resource"
+        "404":
+          description: Not found
+
+  /news:
+    get:
+      operationId: listNews
+      tags: [news]
+      summary: List news and events
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [news, event]
+        - name: featured
+          in: query
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: List of news and events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsItem"
+    post:
+      operationId: createNewsItem
+      tags: [news]
+      summary: Create news item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsItem"
+
+  /news/{id}:
+    get:
+      operationId: getNewsItem
+      tags: [news]
+      summary: Get news item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: News item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsItem"
+        "404":
+          description: Not found
+
+  /research:
+    get:
+      operationId: listResearch
+      tags: [research]
+      summary: List research and policy items
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [research, policy, report]
+      responses:
+        "200":
+          description: List of research items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ResearchItem"
+
+  /research/{id}:
+    get:
+      operationId: getResearch
+      tags: [research]
+      summary: Get research item
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Research item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ResearchItem"
+        "404":
+          description: Not found
+
+  /training:
+    get:
+      operationId: listTraining
+      tags: [training]
+      summary: List training programs
+      responses:
+        "200":
+          description: List of training programs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TrainingProgram"
+
+  /training/{id}:
+    get:
+      operationId: getTraining
+      tags: [training]
+      summary: Get training program
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Training program
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrainingProgram"
+        "404":
+          description: Not found
+
+  /training/{id}/enroll:
+    post:
+      operationId: enrollInTraining
+      tags: [training]
+      summary: Enroll in a training program
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EnrollmentInput"
+      responses:
+        "201":
+          description: Enrolled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Enrollment"
+
+  /training/{id}/lessons:
+    get:
+      operationId: listTrainingLessons
+      tags: [training]
+      summary: List all lessons for a training program
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of modules with lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Module"
+
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit contact form
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "200":
+          description: Message received
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactResponse"
+
+  /stats:
+    get:
+      operationId: getPlatformStats
+      tags: [stats]
+      summary: Get platform statistics
+      responses:
+        "200":
+          description: Platform stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlatformStats"
+
+  /featured:
+    get:
+      operationId: getFeaturedContent
+      tags: [stats]
+      summary: Get featured content for homepage
+      responses:
+        "200":
+          description: Featured content
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeaturedContent"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    Resource:
+      type: object
+      required: [id, title, category, language, description, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        language:
+          type: string
+        country:
+          type: ["string", "null"]
+        fileUrl:
+          type: ["string", "null"]
+        thumbnailUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        downloadCount:
+          type: integer
+        tags:
+          type: array
+          items:
+            type: string
+        createdAt:
+          type: string
+
+    ResourceInput:
+      type: object
+      required: [title, category, language, description]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        category:
+          type: string
+        language:
+          type: string
+        country:
+          type: string
+        fileUrl:
+          type: string
+        thumbnailUrl:
+          type: string
+        featured:
+          type: boolean
+        tags:
+          type: array
+          items:
+            type: string
+
+    NewsItem:
+      type: object
+      required: [id, title, type, summary, publishedAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+        summary:
+          type: string
+        content:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        featured:
+          type: boolean
+        eventDate:
+          type: ["string", "null"]
+        location:
+          type: ["string", "null"]
+        publishedAt:
+          type: string
+
+    NewsInput:
+      type: object
+      required: [title, type, summary]
+      properties:
+        title:
+          type: string
+        type:
+          type: string
+        summary:
+          type: string
+        content:
+          type: string
+        imageUrl:
+          type: string
+        featured:
+          type: boolean
+        eventDate:
+          type: string
+        location:
+          type: string
+
+    ResearchItem:
+      type: object
+      required: [id, title, type, abstract, publishedAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+        abstract:
+          type: string
+        authors:
+          type: ["string", "null"]
+        fileUrl:
+          type: ["string", "null"]
+        coverUrl:
+          type: ["string", "null"]
+        country:
+          type: ["string", "null"]
+        publishedAt:
+          type: string
+
+    TrainingProgram:
+      type: object
+      required: [id, title, level, duration, description, language]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        level:
+          type: string
+        duration:
+          type: string
+        language:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        enrollmentOpen:
+          type: boolean
+        topics:
+          type: array
+          items:
+            type: string
+        modules:
+          type: array
+          items:
+            $ref: "#/components/schemas/Module"
+
+    Module:
+      type: object
+      required: [id, title, order]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        order:
+          type: integer
+        lessons:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lesson"
+
+    Lesson:
+      type: object
+      required: [id, title, order]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: ["string", "null"]
+        videoUrl:
+          type: ["string", "null"]
+        order:
+          type: integer
+
+    Enrollment:
+      type: object
+      required: [id, trainingId, userId, status, enrolledAt]
+      properties:
+        id:
+          type: integer
+        trainingId:
+          type: integer
+        userId:
+          type: string
+        status:
+          type: string
+        enrolledAt:
+          type: string
+
+    EnrollmentInput:
+      type: object
+      required: [userId]
+      properties:
+        userId:
+          type: string
+
+    ContactInput:
+      type: object
+      required: [name, email, subject, message]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        organization:
+          type: string
+        country:
+          type: string
+        subject:
+          type: string
+        message:
+          type: string
+
+    ContactResponse:
+      type: object
+      required: [success, message]
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+
+    PlatformStats:
+      type: object
+      required: [totalResources, totalMembers, countriesReached, totalTrainingPrograms, totalNewsItems]
+      properties:
+        totalResources:
+          type: integer
+        totalMembers:
+          type: integer
+        countriesReached:
+          type: integer
+        totalTrainingPrograms:
+          type: integer
+        totalNewsItems:
+          type: integer
+        featuredResourcesCount:
+          type: integer
+
+    FeaturedContent:
+      type: object
+      required: [featuredResources, latestNews, upcomingEvents, featuredTraining]
+      properties:
+        featuredResources:
+          type: array
+          items:
+            $ref: "#/components/schemas/Resource"
+        latestNews:
+          type: array
+          items:
+            $ref: "#/components/schemas/NewsItem"
+        upcomingEvents:
+          type: array
+          items:
+            $ref: "#/components/schemas/NewsItem"
+        featuredTraining:
+          type: array
+          items:
+            $ref: "#/components/schemas/TrainingProgram"
+
+    User:
+      type: object
+      required: [id, email, fullName]
+      properties:
+        id:
+          type: integer
+        email:
+          type: string
+        fullName:
+          type: string
+
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    RegisterInput:
+      type: object
+      required: [email, password, fullName]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        fullName:
+          type: string

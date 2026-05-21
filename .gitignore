@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+.pnpm-debug.log*
+.npm/
+
+# Build artifacts
+dist/
+build/
+out/
+.next/
+*.tsbuildinfo
+artifacts/**/dist/
+artifacts/**/build/
+
+# Compiled JS files in source (monorepo packages)
+lib/**/*.js
+lib/**/*.d.ts
+lib/**/*.js.map
+!lib/**/node_modules/**
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+cookies.txt
+*.pem
+*.key
+credentials.json
+
+# Temporary files and archives
+*.zip
+*.tar.gz
+*.rar
+*.7z
+tmp/
+temp/
+.cache/
+*.log
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+.project
+.classpath
+.settings/
+
+# Local tests/coverage
+coverage/
+.nyc_output/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
